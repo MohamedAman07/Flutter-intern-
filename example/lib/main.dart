@@ -1,34 +1,41 @@
+// example/lib/main.dart
+//
+// Runnable demo app that exercises the custom_ui_designer package.
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'home_screen.dart';
 import 'package:custom_ui_designer/custom_ui_designer.dart';
-void main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  final provider = UICustomizerProvider();
-  await provider.initialize();
-  runApp(
-    ChangeNotifierProvider.value(
 
-      value: provider,
-      child: const MyApp(),
-    ),
-  );
-}
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+
+
+void main() => runApp(const MaterialApp(
+    home: HyperMartHome(),
+    debugShowCheckedModeBanner: false,
+));
+
+
+class HyperMartApp extends StatelessWidget {
+  const HyperMartApp({super.key});
+
   @override
   Widget build(BuildContext context) {
-    return Consumer<UICustomizerProvider>(
-      builder: (context, provider, child) {
-        return MaterialApp(
-          debugShowCheckedModeBanner: false,
-          title: 'Flutter UI Customizer',
-          theme: UICustomizerTheme.buildTheme(
-            provider.model,
-          ),
-          home: const HomeScreen(),
-        );
-      },
+    return MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider(create: (_) => CartProvider()),
+      ],
+      child: Consumer<ThemeProvider>(
+        builder: (_, themeProvider, __) {
+          return MaterialApp(
+            title: 'HyperMart',
+            debugShowCheckedModeBanner: false,
+            themeMode: themeProvider.mode,
+            theme: buildLightTheme(),
+            darkTheme: buildDarkTheme(),
+            home: const HomeScreen(),
+          );
+        },
+      ),
     );
   }
 }
