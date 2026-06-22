@@ -1,12 +1,5 @@
-// lib/src/screens/home_screen.dart
-//
-// HyperMart Home Screen — wires together every widget and provider.
-
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
 import '../models/dummy_data.dart';
-import '../providers/app_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/widgets.dart';
 
@@ -40,42 +33,32 @@ class _HomeScreenState extends State<HomeScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          // ── Location ──────────────────────────────────────────
           const LocationRow(),
           const SizedBox(height: AppSpacing.sm),
-
-          // ── Search bar ────────────────────────────────────────
           const HyperSearchBar(),
           const SizedBox(height: AppSpacing.md),
-
-          // ── Banner carousel ───────────────────────────────────
           const BannerCarousel(banners: kBanners),
           const SizedBox(height: AppSpacing.lg),
 
-          // ── Categories ────────────────────────────────────────
           SectionHeader(title: 'Categories', onSeeAll: () {}),
           const SizedBox(height: 12),
           const CategoriesRow(categories: kCategories),
           const SizedBox(height: AppSpacing.lg),
 
-          // ── Previous Order ────────────────────────────────────
           SectionHeader(title: 'Previous Order', onSeeAll: () {}),
           const SizedBox(height: 12),
           PreviousOrderCard(order: kPreviousOrder, onOrderAgain: () {}),
           const SizedBox(height: AppSpacing.lg),
 
-          // ── Popular Deals ─────────────────────────────────────
           SectionHeader(title: 'Popular Deals', onSeeAll: () {}),
           const SizedBox(height: 12),
           ProductGrid(products: kPopularDeals),
           const SizedBox(height: AppSpacing.lg),
 
-          // ── Featured Products ─────────────────────────────────
           SectionHeader(title: 'Featured Products', onSeeAll: () {}),
           const SizedBox(height: 12),
           ProductGrid(products: kFeaturedProducts),
 
-          // ── Bottom padding for FAB ────────────────────────────
           const SizedBox(height: 100),
         ],
       ),

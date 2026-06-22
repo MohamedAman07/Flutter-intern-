@@ -1,5 +1,3 @@
-// lib/src/models/models.dart
-
 class BannerItem {
   final String title;
   final String subtitle;
@@ -18,10 +16,9 @@ class BannerItem {
   });
 }
 
-
 class CategoryItem {
   final String name;
-  final String iconKey; // mapped to IconData in the widget layer
+  final String iconKey;
   final int colorHex;
 
   const CategoryItem({
@@ -30,7 +27,6 @@ class CategoryItem {
     required this.colorHex,
   });
 }
-
 
 class ProductItem {
   final String id;
@@ -51,8 +47,6 @@ class ProductItem {
     this.quantity = 0,
   });
 }
-
-
 
 class PreviousOrder {
   final String orderId;

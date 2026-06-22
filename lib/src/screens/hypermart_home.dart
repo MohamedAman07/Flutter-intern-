@@ -1,22 +1,6 @@
-// ============================================================
-// hypermart_home.dart
-// HyperMart — Static UI with Settings Drawer
-//
-// HOW TO USE IN YOUR REPO:
-//   Place this file at:  lib/src/screens/hypermart_home.dart
-//   Then in main.dart:   home: const HyperMartHome()
-//
-// pubspec.yaml needs:
-//   dependencies:
-//     flutter_colorpicker: ^1.1.0   (already in your repo)
-// ============================================================
-
 import 'package:flutter/material.dart';
 import 'package:flutter_colorpicker/flutter_colorpicker.dart';
 
-// ─────────────────────────────────────────────────────────────
-// THEME STATE  (simple StatefulWidget-level setState, no Provider)
-// ─────────────────────────────────────────────────────────────
 class _AppTheme {
   Color primaryColor;
   bool isDark;
@@ -56,9 +40,6 @@ class _AppTheme {
   double get cardRadius => roundedCards ? 16.0 : 6.0;
 }
 
-// ─────────────────────────────────────────────────────────────
-// ENTRY POINT  (wrap your MaterialApp here)
-// ─────────────────────────────────────────────────────────────
 class HyperMartHome extends StatefulWidget {
   const HyperMartHome({super.key});
 
@@ -86,13 +67,8 @@ class _HyperMartHomeState extends State<HyperMartHome> {
       home: Scaffold(
         key: _scaffoldKey,
 
-        // ── Hamburger AppBar ────────────────────────────────
         appBar: _buildAppBar(),
-
-        // ── Settings Drawer ─────────────────────────────────
         drawer: _SettingsDrawer(theme: _theme, onUpdate: _update),
-
-        // ── Body ─────────────────────────────────────────────
         body: GestureDetector(
           onTap: () {
             FocusManager.instance.primaryFocus?.unfocus();
@@ -106,7 +82,6 @@ class _HyperMartHomeState extends State<HyperMartHome> {
               : _PlaceholderBody(theme: _theme, label: 'Profile'),
         ),
 
-        // ── Bottom Nav ───────────────────────────────────────
         bottomNavigationBar: _BottomNav(
           theme: _theme,
           currentIndex: _navIndex,
@@ -121,7 +96,7 @@ class _HyperMartHomeState extends State<HyperMartHome> {
       backgroundColor: _theme.isDark ? const Color(0xFF1A1D23) : Colors.white,
       elevation: 0,
       surfaceTintColor: Colors.transparent,
-      // ☰ hamburger — opens drawer
+
       leading: IconButton(
         icon: Icon(
           Icons.menu_rounded,
@@ -154,7 +129,6 @@ class _HyperMartHomeState extends State<HyperMartHome> {
       ),
       centerTitle: true,
       actions: [
-        // Language chip
         Container(
           margin: const EdgeInsets.symmetric(vertical: 10),
           padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -181,7 +155,7 @@ class _HyperMartHomeState extends State<HyperMartHome> {
           ),
         ),
         const SizedBox(width: 8),
-        // Bell
+
         Stack(
           clipBehavior: Clip.none,
           children: [
@@ -234,9 +208,6 @@ class _HyperMartHomeState extends State<HyperMartHome> {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// SETTINGS DRAWER
-// ─────────────────────────────────────────────────────────────
 class _SettingsDrawer extends StatefulWidget {
   final _AppTheme theme;
   final void Function(VoidCallback) onUpdate;
@@ -250,16 +221,15 @@ class _SettingsDrawer extends StatefulWidget {
 class _SettingsDrawerState extends State<_SettingsDrawer> {
   _AppTheme get t => widget.theme;
 
-  // Preset colors
   final _presets = const [
-    Color(0xFF00B4A6), // teal (default)
-    Color(0xFFF97316), // orange
-    Color(0xFF9B59B6), // purple
-    Color(0xFF3B82F6), // blue
-    Color(0xFF10B981), // green
-    Color(0xFFEF4444), // red
-    Color(0xFFF59E0B), // amber
-    Color(0xFFEC4899), // pink
+    Color(0xFF00B4A6),
+    Color(0xFFF97316),
+    Color(0xFF9B59B6),
+    Color(0xFF3B82F6),
+    Color(0xFF10B981),
+    Color(0xFFEF4444),
+    Color(0xFFF59E0B),
+    Color(0xFFEC4899),
   ];
 
   void _openColorPicker(String colorType) {
@@ -357,7 +327,6 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Header
             Container(
               width: double.infinity,
               padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
@@ -400,16 +369,14 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // ── 1. Dark / Light Mode ─────────────────
                     _SectionLabel(label: 'App Mode', theme: t),
                     const SizedBox(height: 10),
                     _ModeToggle(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 24),
 
-                    // ── 2. Primary Color ─────────────────────
                     _SectionLabel(label: 'Primary Color', theme: t),
                     const SizedBox(height: 10),
-                    // Preset swatches
+
                     Wrap(
                       spacing: 10,
                       runSpacing: 10,
@@ -451,7 +418,7 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                       }).toList(),
                     ),
                     const SizedBox(height: 12),
-                    // Custom color picker for Primary
+
                     GestureDetector(
                       onTap: () => _openColorPicker('primary'),
                       child: Container(
@@ -486,12 +453,11 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                     ),
                     const SizedBox(height: 24),
 
-                    // ── 3. Background Color ──────────────────
                     _SectionLabel(label: 'Background Color', theme: t),
                     const SizedBox(height: 10),
                     _BackgroundColorPicker(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 12),
-                    // Custom color picker for Background
+
                     GestureDetector(
                       onTap: () => _openColorPicker('background'),
                       child: Container(
@@ -526,12 +492,11 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                     ),
                     const SizedBox(height: 24),
 
-                    // ── 4. Card Color ─────────────────────────
                     _SectionLabel(label: 'Card Color', theme: t),
                     const SizedBox(height: 10),
                     _CardColorPicker(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 12),
-                    // Custom color picker for Card
+
                     GestureDetector(
                       onTap: () => _openColorPicker('card'),
                       child: Container(
@@ -566,12 +531,11 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                     ),
                     const SizedBox(height: 24),
 
-                    // ── 5. Text Color ─────────────────────────
                     _SectionLabel(label: 'Text Color', theme: t),
                     const SizedBox(height: 10),
                     _TextColorPicker(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 12),
-                    // Custom color picker for Text
+
                     GestureDetector(
                       onTap: () => _openColorPicker('text'),
                       child: Container(
@@ -606,19 +570,16 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                     ),
                     const SizedBox(height: 24),
 
-                    // ── 6. Font Size ─────────────────────────
                     _SectionLabel(label: 'Font Size', theme: t),
                     const SizedBox(height: 10),
                     _FontSizeRow(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 24),
 
-                    // ── 7. Card Style ────────────────────────
                     _SectionLabel(label: 'Button style', theme: t),
                     const SizedBox(height: 10),
                     _CardStyleToggle(theme: t, onUpdate: widget.onUpdate),
                     const SizedBox(height: 32),
 
-                    // Preview strip
                     _PreviewCard(theme: t),
                   ],
                 ),
@@ -1044,7 +1005,6 @@ class _CardStyleChip extends StatelessWidget {
   }
 }
 
-// Mini preview of what the card + color looks like
 class _PreviewCard extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1142,9 +1102,6 @@ class _PreviewCard extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// SCREEN 1 — HOME BODY
-// ─────────────────────────────────────────────────────────────
 class _HomeBody extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1161,26 +1118,25 @@ class _HomeBody extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            // Location
             _LocationRow(theme: theme),
             const SizedBox(height: 8),
-            // Search
+
             _SearchBar(theme: theme),
             const SizedBox(height: 16),
-            // Banner
+
             _BannerCarousel(theme: theme),
             const SizedBox(height: 20),
-            // Categories
+
             _SectionHeader(title: 'Categories', theme: theme),
             const SizedBox(height: 12),
             _CategoriesRow(theme: theme),
             const SizedBox(height: 20),
-            // Previous Order
+
             _SectionHeader(title: 'Previous Order', theme: theme),
             const SizedBox(height: 12),
             _PreviousOrderCard(theme: theme),
             const SizedBox(height: 20),
-            // Popular Deals
+
             _SectionHeader(title: 'Popular Deals', theme: theme),
             const SizedBox(height: 12),
             _ProductGrid(theme: theme, products: _kPopularDeals),
@@ -1192,9 +1148,6 @@ class _HomeBody extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// SCREEN 2 — DEALS BODY
-// ─────────────────────────────────────────────────────────────
 class _DealsBody extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1220,9 +1173,6 @@ class _DealsBody extends StatelessWidget {
   }
 }
 
-// ─────────────────────────────────────────────────────────────
-// SCREEN 3 — PRODUCTS BODY
-// ─────────────────────────────────────────────────────────────
 class _ProductsBody extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1272,10 +1222,6 @@ class _PlaceholderBody extends StatelessWidget {
     );
   }
 }
-
-// ─────────────────────────────────────────────────────────────
-// SHARED WIDGETS (themed)
-// ─────────────────────────────────────────────────────────────
 
 class _LocationRow extends StatelessWidget {
   final _AppTheme theme;
@@ -1392,7 +1338,6 @@ class _SearchBarState extends State<_SearchBar> {
   }
 }
 
-// ── Banner ────────────────────────────────────────────────────
 class _BannerCarousel extends StatefulWidget {
   final _AppTheme theme;
 
@@ -1532,7 +1477,6 @@ class _BannerCarouselState extends State<_BannerCarousel> {
   }
 }
 
-// ── Section Header ────────────────────────────────────────────
 class _SectionHeader extends StatelessWidget {
   final String title;
   final _AppTheme theme;
@@ -1561,7 +1505,6 @@ class _SectionHeader extends StatelessWidget {
   }
 }
 
-// ── Categories ────────────────────────────────────────────────
 class _CategoriesRow extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1630,7 +1573,6 @@ class _CategoriesRow extends StatelessWidget {
   }
 }
 
-// ── Previous Order Card ───────────────────────────────────────
 class _PreviousOrderCard extends StatelessWidget {
   final _AppTheme theme;
 
@@ -1752,7 +1694,6 @@ class _PreviousOrderCard extends StatelessWidget {
   }
 }
 
-// ── Product data ──────────────────────────────────────────────
 class _Prod {
   final String name;
   final double price;
@@ -1777,7 +1718,6 @@ const _kFeaturedProducts = [
   _Prod('Smart Watch', 8999, 4.5, '⌚', discount: 20),
 ];
 
-// ── Product Grid ──────────────────────────────────────────────
 class _ProductGrid extends StatelessWidget {
   final _AppTheme theme;
   final List<_Prod> products;
@@ -1974,7 +1914,6 @@ class _ProductCardState extends State<_ProductCard> {
               ),
             ],
           ),
-          // Wishlist
           Positioned(
             top: 8,
             right: 8,
@@ -1992,7 +1931,6 @@ class _ProductCardState extends State<_ProductCard> {
               ),
             ),
           ),
-          // Discount badge
           if (p.discount != null)
             Positioned(
               top: 0,
@@ -2022,7 +1960,6 @@ class _ProductCardState extends State<_ProductCard> {
   }
 }
 
-// ── Brands Row ────────────────────────────────────────────────
 class _BrandsRow extends StatelessWidget {
   final _AppTheme theme;
 
@@ -2068,7 +2005,6 @@ class _BrandsRow extends StatelessWidget {
   }
 }
 
-// ── Beauty Brands Grid ────────────────────────────────────────
 class _BeautyBrandsGrid extends StatelessWidget {
   final _AppTheme theme;
 
@@ -2151,7 +2087,6 @@ class _BeautyBrandsGrid extends StatelessWidget {
   }
 }
 
-// ── Floating Cart ─────────────────────────────────────────────
 class _FloatingCart extends StatelessWidget {
   final _AppTheme theme;
 
@@ -2172,7 +2107,6 @@ class _FloatingCart extends StatelessWidget {
   }
 }
 
-// ── Bottom Nav ────────────────────────────────────────────────
 class _BottomNav extends StatelessWidget {
   final _AppTheme theme;
   final int currentIndex;

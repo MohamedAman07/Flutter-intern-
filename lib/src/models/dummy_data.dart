@@ -1,4 +1,3 @@
-// lib/src/models/dummy_data.dart
 import 'models.dart';
 
 const List<BannerItem> kBanners = [

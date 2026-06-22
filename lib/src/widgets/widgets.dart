@@ -1,20 +1,9 @@
-// lib/src/widgets/widgets.dart
-//
-// All reusable building blocks for HyperMart UI.
-// Import just this one file from your screen files.
-
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/models.dart';
 import '../theme/app_theme.dart';
 import '../providers/app_provider.dart';
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 1. CUSTOM APP BAR
-// ═══════════════════════════════════════════════════════════════════════════
-
-/// HyperMart branded AppBar.
-/// Logo left · language chip · dark-mode toggle · notification bell.
 class HyperMartAppBar extends StatelessWidget implements PreferredSizeWidget {
   const HyperMartAppBar({super.key});
 
@@ -57,10 +46,8 @@ class HyperMartAppBar extends StatelessWidget implements PreferredSizeWidget {
       ),
       leadingWidth: 130,
       actions: [
-        // Language chip
         _LangChip(),
         const SizedBox(width: AppSpacing.sm),
-        // Dark mode toggle
         IconButton(
           onPressed: themeProvider.toggle,
           icon: Icon(
@@ -69,7 +56,6 @@ class HyperMartAppBar extends StatelessWidget implements PreferredSizeWidget {
           ),
           tooltip: isDark ? 'Light mode' : 'Dark mode',
         ),
-        // Notification bell
         _NotificationBell(),
         const SizedBox(width: AppSpacing.md),
       ],
@@ -156,10 +142,6 @@ class _NotificationBell extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 2. SEARCH BAR
-// ═══════════════════════════════════════════════════════════════════════════
-
 class HyperSearchBar extends StatelessWidget {
   const HyperSearchBar({super.key});
 
@@ -218,10 +200,6 @@ class HyperSearchBar extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 3. LOCATION ROW
-// ═══════════════════════════════════════════════════════════════════════════
-
 class LocationRow extends StatelessWidget {
   const LocationRow({super.key});
 
@@ -265,10 +243,6 @@ class LocationRow extends StatelessWidget {
     );
   }
 }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 4. BANNER CAROUSEL
-// ═══════════════════════════════════════════════════════════════════════════
 
 class BannerCarousel extends StatefulWidget {
   final List<BannerItem> banners;
@@ -398,10 +372,6 @@ class BannerCard extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 5. SECTION HEADER
-// ═══════════════════════════════════════════════════════════════════════════
-
 class SectionHeader extends StatelessWidget {
   final String title;
   final VoidCallback? onSeeAll;
@@ -436,10 +406,6 @@ class SectionHeader extends StatelessWidget {
     );
   }
 }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 6. CATEGORIES
-// ═══════════════════════════════════════════════════════════════════════════
 
 class CategoriesRow extends StatelessWidget {
   final List<CategoryItem> categories;
@@ -514,10 +480,6 @@ class CategoryCard extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 7. PRODUCT CARD + GRID
-// ═══════════════════════════════════════════════════════════════════════════
-
 class ProductGrid extends StatelessWidget {
   final List<ProductItem> products;
 
@@ -568,7 +530,6 @@ class ProductCard extends StatelessWidget {
           Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // ── Image area ──
               Expanded(
                 child: Container(
                   decoration: BoxDecoration(
@@ -585,7 +546,6 @@ class ProductCard extends StatelessWidget {
                   ),
                 ),
               ),
-              // ── Info ──
               Padding(
                 padding: const EdgeInsets.fromLTRB(10, 8, 10, 10),
                 child: Column(
@@ -629,7 +589,6 @@ class ProductCard extends StatelessWidget {
                       ],
                     ),
                     const SizedBox(height: 8),
-                    // ── Cart control ──
                     qty == 0
                         ? _AddToCartBtn(
                             onTap: () =>
@@ -648,7 +607,6 @@ class ProductCard extends StatelessWidget {
             ],
           ),
 
-          // ── Wishlist ──
           Positioned(
             top: 8,
             right: 8,
@@ -667,7 +625,6 @@ class ProductCard extends StatelessWidget {
             ),
           ),
 
-          // ── Discount badge ──
           if (product.discountPercent != null)
             Positioned(
               top: 0,
@@ -793,10 +750,6 @@ class _CircleBtn extends StatelessWidget {
   }
 }
 
-// ═══════════════════════════════════════════════════════════════════════════
-// 8. PREVIOUS ORDER CARD
-// ═══════════════════════════════════════════════════════════════════════════
-
 class PreviousOrderCard extends StatelessWidget {
   final PreviousOrder order;
   final VoidCallback onOrderAgain;
@@ -829,7 +782,6 @@ class PreviousOrderCard extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                // Status pill
                 Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 8,
@@ -857,7 +809,6 @@ class PreviousOrderCard extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 8),
-                // Emoji row
                 Row(
                   children: [
                     ...order.itemEmojis.map(
@@ -906,7 +857,6 @@ class PreviousOrderCard extends StatelessWidget {
             ),
           ),
           const SizedBox(width: AppSpacing.sm),
-          // "Order Again" button + side label
           Stack(
             alignment: Alignment.center,
             children: [
@@ -936,10 +886,6 @@ class PreviousOrderCard extends StatelessWidget {
     );
   }
 }
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 10. BOTTOM NAVIGATION BAR
-// ═══════════════════════════════════════════════════════════════════════════
 
 class HyperBottomNav extends StatelessWidget {
   final int currentIndex;
@@ -971,7 +917,7 @@ class HyperBottomNav extends StatelessWidget {
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             for (int i = 0; i < _items.length; i++) ...[
-              if (i == 2) const SizedBox(width: 40), // FAB notch gap
+              if (i == 2) const SizedBox(width: 40),
               _NavItem(
                 icon: _items[i].icon,
                 label: _items[i].label,

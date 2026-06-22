@@ -1,15 +1,13 @@
-// lib/src/providers/app_provider.dart
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../models/models.dart';
-
-
 
 class ThemeProvider extends ChangeNotifier {
   static const _key = 'theme_mode';
   ThemeMode _mode = ThemeMode.light;
 
   ThemeMode get mode => _mode;
+
   bool get isDark => _mode == ThemeMode.dark;
 
   ThemeProvider() {
@@ -33,7 +31,6 @@ class ThemeProvider extends ChangeNotifier {
   }
 }
 
-/// Tracks cart quantities and total item count.
 class CartProvider extends ChangeNotifier {
   final Map<String, int> _quantities = {};
 

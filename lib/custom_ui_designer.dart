@@ -1,8 +1,3 @@
-// lib/custom_ui_designer.dart
-//
-// Public API of the custom_ui_designer package.
-// External consumers import only this file.
-
 library custom_ui_designer;
 
 export 'src/theme/app_theme.dart';
