@@ -25,7 +25,7 @@ class _HomeScreenState extends State<HomeScreen> {
     return Scaffold(
       appBar: const HyperMartAppBar(),
       body: _buildBody(),
-      floatingActionButton: const FloatingCartButton(),
+      floatingActionButton: null,
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
       bottomNavigationBar: HyperBottomNav(
         currentIndex: _navIndex,
@@ -61,10 +61,7 @@ class _HomeScreenState extends State<HomeScreen> {
           // ── Previous Order ────────────────────────────────────
           SectionHeader(title: 'Previous Order', onSeeAll: () {}),
           const SizedBox(height: 12),
-          PreviousOrderCard(
-            order: kPreviousOrder,
-            onOrderAgain: () {},
-          ),
+          PreviousOrderCard(order: kPreviousOrder, onOrderAgain: () {}),
           const SizedBox(height: AppSpacing.lg),
 
           // ── Popular Deals ─────────────────────────────────────

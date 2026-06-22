@@ -94,9 +94,16 @@ class _LangChip extends StatelessWidget {
       child: const Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text('Eng', style: TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+          Text(
+            'Eng',
+            style: TextStyle(fontSize: 12, color: AppColors.textSecondary),
+          ),
           SizedBox(width: 2),
-          Icon(Icons.keyboard_arrow_down_rounded, size: 14, color: AppColors.textSecondary),
+          Icon(
+            Icons.keyboard_arrow_down_rounded,
+            size: 14,
+            color: AppColors.textSecondary,
+          ),
         ],
       ),
     );
@@ -116,7 +123,11 @@ class _NotificationBell extends StatelessWidget {
             color: AppColors.coral.withOpacity(0.12),
             shape: BoxShape.circle,
           ),
-          child: const Icon(Icons.notifications_outlined, color: AppColors.coral, size: 20),
+          child: const Icon(
+            Icons.notifications_outlined,
+            color: AppColors.coral,
+            size: 20,
+          ),
         ),
         Positioned(
           top: -2,
@@ -124,9 +135,19 @@ class _NotificationBell extends StatelessWidget {
           child: Container(
             width: 14,
             height: 14,
-            decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
+            decoration: const BoxDecoration(
+              color: AppColors.coral,
+              shape: BoxShape.circle,
+            ),
             child: const Center(
-              child: Text('3', style: TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold)),
+              child: Text(
+                '3',
+                style: TextStyle(
+                  color: Colors.white,
+                  fontSize: 8,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
             ),
           ),
         ),
@@ -146,7 +167,10 @@ class HyperSearchBar extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md, AppSpacing.md, AppSpacing.md, 0,
+        AppSpacing.md,
+        AppSpacing.md,
+        AppSpacing.md,
+        0,
       ),
       child: Container(
         height: 48,
@@ -164,13 +188,20 @@ class HyperSearchBar extends StatelessWidget {
         child: Row(
           children: [
             const SizedBox(width: 14),
-            const Icon(Icons.search_rounded, color: AppColors.textSecondary, size: 22),
+            const Icon(
+              Icons.search_rounded,
+              color: AppColors.textSecondary,
+              size: 22,
+            ),
             const SizedBox(width: 10),
             const Expanded(
               child: TextField(
                 decoration: InputDecoration(
                   hintText: 'Search Anything...',
-                  hintStyle: TextStyle(color: AppColors.textSecondary, fontSize: 14),
+                  hintStyle: TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 14,
+                  ),
                   border: InputBorder.none,
                   isDense: true,
                 ),
@@ -198,21 +229,37 @@ class LocationRow extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.fromLTRB(
-        AppSpacing.md, AppSpacing.sm, AppSpacing.md, 0,
+        AppSpacing.md,
+        AppSpacing.sm,
+        AppSpacing.md,
+        0,
       ),
       child: Row(
         children: [
-          const Icon(Icons.location_on_rounded, color: AppColors.teal, size: 16),
+          const Icon(
+            Icons.location_on_rounded,
+            color: AppColors.teal,
+            size: 16,
+          ),
           const SizedBox(width: 6),
           const Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Bengaluru', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-              Text('BTM Layout, 500628', style: TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+              Text(
+                'Bengaluru',
+                style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              ),
+              Text(
+                'BTM Layout, 500628',
+                style: TextStyle(color: AppColors.textSecondary, fontSize: 11),
+              ),
             ],
           ),
           const Spacer(),
-          const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+          const Icon(
+            Icons.chevron_right_rounded,
+            color: AppColors.textSecondary,
+          ),
         ],
       ),
     );
@@ -225,6 +272,7 @@ class LocationRow extends StatelessWidget {
 
 class BannerCarousel extends StatefulWidget {
   final List<BannerItem> banners;
+
   const BannerCarousel({super.key, required this.banners});
 
   @override
@@ -277,11 +325,12 @@ class _BannerCarouselState extends State<BannerCarousel> {
 
 class BannerCard extends StatelessWidget {
   final BannerItem item;
+
   const BannerCard({super.key, required this.item});
 
   @override
   Widget build(BuildContext context) {
-    final bg     = Color(item.bgColorHex);
+    final bg = Color(item.bgColorHex);
     final accent = Color(item.accentColorHex);
 
     return Container(
@@ -299,18 +348,32 @@ class BannerCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Text(item.title,
-                      style: TextStyle(color: accent, fontSize: 13, fontWeight: FontWeight.w600)),
+                  Text(
+                    item.title,
+                    style: TextStyle(
+                      color: accent,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(item.discount,
-                      style: const TextStyle(
-                          color: AppColors.textPrimary,
-                          fontSize: 30,
-                          fontWeight: FontWeight.w900,
-                          height: 1)),
+                  Text(
+                    item.discount,
+                    style: const TextStyle(
+                      color: AppColors.textPrimary,
+                      fontSize: 30,
+                      fontWeight: FontWeight.w900,
+                      height: 1,
+                    ),
+                  ),
                   const SizedBox(height: 4),
-                  Text(item.subtitle,
-                      style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                  Text(
+                    item.subtitle,
+                    style: const TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 11,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -324,7 +387,9 @@ class BannerCard extends StatelessWidget {
                 color: accent.withOpacity(0.15),
                 shape: BoxShape.circle,
               ),
-              child: Center(child: Text(item.emoji, style: const TextStyle(fontSize: 34))),
+              child: Center(
+                child: Text(item.emoji, style: const TextStyle(fontSize: 34)),
+              ),
             ),
           ),
         ],
@@ -349,14 +414,22 @@ class SectionHeader extends StatelessWidget {
       padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
       child: Row(
         children: [
-          Text(title,
-              style: const TextStyle(
-                  fontSize: 17, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
+          Text(
+            title,
+            style: const TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+              color: AppColors.textPrimary,
+            ),
+          ),
           const Spacer(),
           if (onSeeAll != null)
             GestureDetector(
               onTap: onSeeAll,
-              child: const Icon(Icons.chevron_right_rounded, color: AppColors.textSecondary),
+              child: const Icon(
+                Icons.chevron_right_rounded,
+                color: AppColors.textSecondary,
+              ),
             ),
         ],
       ),
@@ -370,6 +443,7 @@ class SectionHeader extends StatelessWidget {
 
 class CategoriesRow extends StatelessWidget {
   final List<CategoryItem> categories;
+
   const CategoriesRow({super.key, required this.categories});
 
   @override
@@ -388,21 +462,22 @@ class CategoriesRow extends StatelessWidget {
 
 class CategoryCard extends StatelessWidget {
   final CategoryItem item;
+
   const CategoryCard({super.key, required this.item});
 
   static final _iconMap = <String, IconData>{
-    'grocery':     Icons.eco_rounded,
-    'kitchen':     Icons.kitchen_rounded,
-    'fashion':     Icons.checkroom_rounded,
-    'chair':       Icons.chair_rounded,
-    'beauty':      Icons.face_retouching_natural_rounded,
+    'grocery': Icons.eco_rounded,
+    'kitchen': Icons.kitchen_rounded,
+    'fashion': Icons.checkroom_rounded,
+    'chair': Icons.chair_rounded,
+    'beauty': Icons.face_retouching_natural_rounded,
     'electronics': Icons.devices_rounded,
   };
 
   @override
   Widget build(BuildContext context) {
     final color = Color(item.colorHex);
-    final icon  = _iconMap[item.iconKey] ?? Icons.category_rounded;
+    final icon = _iconMap[item.iconKey] ?? Icons.category_rounded;
 
     return Container(
       margin: const EdgeInsets.only(right: 12),
@@ -415,15 +490,24 @@ class CategoryCard extends StatelessWidget {
               color: color,
               borderRadius: BorderRadius.circular(14),
               boxShadow: [
-                BoxShadow(color: color.withOpacity(0.35), blurRadius: 8, offset: const Offset(0, 4)),
+                BoxShadow(
+                  color: color.withOpacity(0.35),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                ),
               ],
             ),
             child: Icon(icon, color: Colors.white, size: 28),
           ),
           const SizedBox(height: 6),
-          Text(item.name,
-              style: const TextStyle(
-                  fontSize: 11, fontWeight: FontWeight.w500, color: AppColors.textPrimary)),
+          Text(
+            item.name,
+            style: const TextStyle(
+              fontSize: 11,
+              fontWeight: FontWeight.w500,
+              color: AppColors.textPrimary,
+            ),
+          ),
         ],
       ),
     );
@@ -436,6 +520,7 @@ class CategoryCard extends StatelessWidget {
 
 class ProductGrid extends StatelessWidget {
   final List<ProductItem> products;
+
   const ProductGrid({super.key, required this.products});
 
   @override
@@ -458,19 +543,24 @@ class ProductGrid extends StatelessWidget {
 
 class ProductCard extends StatelessWidget {
   final ProductItem product;
+
   const ProductCard({super.key, required this.product});
 
   @override
   Widget build(BuildContext context) {
     final cart = context.watch<CartProvider>();
-    final qty  = cart.quantityOf(product.id);
+    final qty = cart.quantityOf(product.id);
 
     return Container(
       decoration: BoxDecoration(
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Stack(
@@ -483,10 +573,15 @@ class ProductCard extends StatelessWidget {
                 child: Container(
                   decoration: BoxDecoration(
                     color: AppColors.chipBg,
-                    borderRadius: const BorderRadius.vertical(top: Radius.circular(AppRadius.lg)),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(AppRadius.lg),
+                    ),
                   ),
                   child: Center(
-                    child: Text(product.emoji, style: const TextStyle(fontSize: 52)),
+                    child: Text(
+                      product.emoji,
+                      style: const TextStyle(fontSize: 52),
+                    ),
                   ),
                 ),
               ),
@@ -499,7 +594,10 @@ class ProductCard extends StatelessWidget {
                     Text(
                       product.name,
                       style: const TextStyle(
-                          fontSize: 13, fontWeight: FontWeight.w600, color: AppColors.textPrimary),
+                        fontSize: 13,
+                        fontWeight: FontWeight.w600,
+                        color: AppColors.textPrimary,
+                      ),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -509,24 +607,41 @@ class ProductCard extends StatelessWidget {
                         Text(
                           '₹ ${_fmt(product.price)}',
                           style: const TextStyle(
-                              fontSize: 14, fontWeight: FontWeight.w700, color: AppColors.textPrimary),
+                            fontSize: 14,
+                            fontWeight: FontWeight.w700,
+                            color: AppColors.textPrimary,
+                          ),
                         ),
                         const Spacer(),
-                        const Icon(Icons.star_rounded, color: AppColors.starColor, size: 14),
+                        const Icon(
+                          Icons.star_rounded,
+                          color: AppColors.starColor,
+                          size: 14,
+                        ),
                         const SizedBox(width: 2),
-                        Text('${product.rating}',
-                            style: const TextStyle(fontSize: 11, color: AppColors.textSecondary)),
+                        Text(
+                          '${product.rating}',
+                          style: const TextStyle(
+                            fontSize: 11,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ],
                     ),
                     const SizedBox(height: 8),
                     // ── Cart control ──
                     qty == 0
-                        ? _AddToCartBtn(onTap: () => context.read<CartProvider>().increment(product))
+                        ? _AddToCartBtn(
+                            onTap: () =>
+                                context.read<CartProvider>().increment(product),
+                          )
                         : _QtyControl(
-                      qty: qty,
-                      onAdd: () => context.read<CartProvider>().increment(product),
-                      onRemove: () => context.read<CartProvider>().decrement(product),
-                    ),
+                            qty: qty,
+                            onAdd: () =>
+                                context.read<CartProvider>().increment(product),
+                            onRemove: () =>
+                                context.read<CartProvider>().decrement(product),
+                          ),
                   ],
                 ),
               ),
@@ -535,18 +650,28 @@ class ProductCard extends StatelessWidget {
 
           // ── Wishlist ──
           Positioned(
-            top: 8, right: 8,
+            top: 8,
+            right: 8,
             child: Container(
-              width: 28, height: 28,
-              decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
-              child: const Icon(Icons.favorite_border_rounded, size: 16, color: AppColors.coral),
+              width: 28,
+              height: 28,
+              decoration: const BoxDecoration(
+                color: Colors.white,
+                shape: BoxShape.circle,
+              ),
+              child: const Icon(
+                Icons.favorite_border_rounded,
+                size: 16,
+                color: AppColors.coral,
+              ),
             ),
           ),
 
           // ── Discount badge ──
           if (product.discountPercent != null)
             Positioned(
-              top: 0, left: 0,
+              top: 0,
+              left: 0,
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                 decoration: const BoxDecoration(
@@ -558,7 +683,11 @@ class ProductCard extends StatelessWidget {
                 ),
                 child: Text(
                   '${product.discountPercent!.toInt()}% OFF',
-                  style: const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontSize: 10,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ),
@@ -572,6 +701,7 @@ class ProductCard extends StatelessWidget {
 
 class _AddToCartBtn extends StatelessWidget {
   final VoidCallback onTap;
+
   const _AddToCartBtn({required this.onTap});
 
   @override
@@ -585,8 +715,14 @@ class _AddToCartBtn extends StatelessWidget {
           borderRadius: BorderRadius.circular(AppRadius.sm),
         ),
         child: const Center(
-          child: Text('Add to cart',
-              style: TextStyle(color: AppColors.teal, fontSize: 12, fontWeight: FontWeight.w600)),
+          child: Text(
+            'Add to cart',
+            style: TextStyle(
+              color: AppColors.teal,
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
         ),
       ),
     );
@@ -597,18 +733,36 @@ class _QtyControl extends StatelessWidget {
   final int qty;
   final VoidCallback onAdd;
   final VoidCallback onRemove;
-  const _QtyControl({required this.qty, required this.onAdd, required this.onRemove});
+
+  const _QtyControl({
+    required this.qty,
+    required this.onAdd,
+    required this.onRemove,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        _CircleBtn(icon: Icons.remove_rounded, color: AppColors.coral, onTap: onRemove),
-        Text('$qty',
-            style: const TextStyle(
-                fontSize: 15, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
-        _CircleBtn(icon: Icons.add_rounded, color: AppColors.teal, onTap: onAdd),
+        _CircleBtn(
+          icon: Icons.remove_rounded,
+          color: AppColors.coral,
+          onTap: onRemove,
+        ),
+        Text(
+          '$qty',
+          style: const TextStyle(
+            fontSize: 15,
+            fontWeight: FontWeight.w700,
+            color: AppColors.textPrimary,
+          ),
+        ),
+        _CircleBtn(
+          icon: Icons.add_rounded,
+          color: AppColors.teal,
+          onTap: onAdd,
+        ),
       ],
     );
   }
@@ -618,14 +772,20 @@ class _CircleBtn extends StatelessWidget {
   final IconData icon;
   final Color color;
   final VoidCallback onTap;
-  const _CircleBtn({required this.icon, required this.color, required this.onTap});
+
+  const _CircleBtn({
+    required this.icon,
+    required this.color,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: 30, height: 30,
+        width: 30,
+        height: 30,
         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
         child: Icon(icon, color: Colors.white, size: 18),
       ),
@@ -641,7 +801,11 @@ class PreviousOrderCard extends StatelessWidget {
   final PreviousOrder order;
   final VoidCallback onOrderAgain;
 
-  const PreviousOrderCard({super.key, required this.order, required this.onOrderAgain});
+  const PreviousOrderCard({
+    super.key,
+    required this.order,
+    required this.onOrderAgain,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -652,7 +816,11 @@ class PreviousOrderCard extends StatelessWidget {
         color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(AppRadius.lg),
         boxShadow: [
-          BoxShadow(color: Colors.black.withOpacity(0.05), blurRadius: 8, offset: const Offset(0, 2)),
+          BoxShadow(
+            color: Colors.black.withOpacity(0.05),
+            blurRadius: 8,
+            offset: const Offset(0, 2),
+          ),
         ],
       ),
       child: Row(
@@ -663,43 +831,77 @@ class PreviousOrderCard extends StatelessWidget {
               children: [
                 // Status pill
                 Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 8,
+                    vertical: 3,
+                  ),
                   decoration: BoxDecoration(
                     color: AppColors.teal.withOpacity(0.1),
                     borderRadius: BorderRadius.circular(AppRadius.full),
                   ),
-                  child: const Text('Delivered',
-                      style: TextStyle(color: AppColors.teal, fontSize: 11, fontWeight: FontWeight.w600)),
+                  child: const Text(
+                    'Delivered',
+                    style: TextStyle(
+                      color: AppColors.teal,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
                 ),
                 const SizedBox(height: 4),
-                Text('On ${order.deliveryDate}',
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                Text(
+                  'On ${order.deliveryDate}',
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 11,
+                  ),
+                ),
                 const SizedBox(height: 8),
                 // Emoji row
                 Row(
                   children: [
-                    ...order.itemEmojis.map((e) => Padding(
-                      padding: const EdgeInsets.only(right: 4),
-                      child: Text(e, style: const TextStyle(fontSize: 22)),
-                    )),
+                    ...order.itemEmojis.map(
+                      (e) => Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: Text(e, style: const TextStyle(fontSize: 22)),
+                      ),
+                    ),
                     if (order.extraItems > 0)
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 6,
+                          vertical: 2,
+                        ),
                         decoration: BoxDecoration(
                           color: AppColors.chipBg,
                           borderRadius: BorderRadius.circular(AppRadius.sm),
                         ),
-                        child: Text('+${order.extraItems} More',
-                            style: const TextStyle(fontSize: 10, color: AppColors.textSecondary)),
+                        child: Text(
+                          '+${order.extraItems} More',
+                          style: const TextStyle(
+                            fontSize: 10,
+                            color: AppColors.textSecondary,
+                          ),
+                        ),
                       ),
                   ],
                 ),
                 const SizedBox(height: 6),
-                Text('Order ID : ${order.orderId}',
-                    style: const TextStyle(color: AppColors.textSecondary, fontSize: 11)),
+                Text(
+                  'Order ID : ${order.orderId}',
+                  style: const TextStyle(
+                    color: AppColors.textSecondary,
+                    fontSize: 11,
+                  ),
+                ),
                 const SizedBox(height: 2),
-                Text('Final Total : ₹ ${order.total.toInt()}',
-                    style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w700)),
+                Text(
+                  'Final Total : ₹ ${order.total.toInt()}',
+                  style: const TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
               ],
             ),
           ),
@@ -713,56 +915,24 @@ class PreviousOrderCard extends StatelessWidget {
                 style: ElevatedButton.styleFrom(
                   backgroundColor: AppColors.teal,
                   foregroundColor: Colors.white,
-                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 16,
+                    vertical: 10,
+                  ),
                   shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(AppRadius.sm)),
+                    borderRadius: BorderRadius.circular(AppRadius.sm),
+                  ),
                   elevation: 0,
                 ),
-                child: const Text('Order Again',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                child: const Text(
+                  'Order Again',
+                  style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700),
+                ),
               ),
             ],
           ),
         ],
       ),
-    );
-  }
-}
-
-// ═══════════════════════════════════════════════════════════════════════════
-// 9. FLOATING CART BUTTON
-// ═══════════════════════════════════════════════════════════════════════════
-
-class FloatingCartButton extends StatelessWidget {
-  const FloatingCartButton({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final count = context.watch<CartProvider>().totalItems;
-
-    return Stack(
-      clipBehavior: Clip.none,
-      children: [
-        FloatingActionButton(
-          onPressed: () {},
-          backgroundColor: AppColors.orange,
-          elevation: 6,
-          child: const Icon(Icons.shopping_cart_rounded, color: Colors.white, size: 26),
-        ),
-        if (count > 0)
-          Positioned(
-            top: -4, right: -4,
-            child: Container(
-              width: 20, height: 20,
-              decoration: const BoxDecoration(color: AppColors.coral, shape: BoxShape.circle),
-              child: Center(
-                child: Text('$count',
-                    style: const TextStyle(
-                        color: Colors.white, fontSize: 11, fontWeight: FontWeight.bold)),
-              ),
-            ),
-          ),
-      ],
     );
   }
 }
@@ -775,11 +945,15 @@ class HyperBottomNav extends StatelessWidget {
   final int currentIndex;
   final ValueChanged<int> onTap;
 
-  const HyperBottomNav({super.key, required this.currentIndex, required this.onTap});
+  const HyperBottomNav({
+    super.key,
+    required this.currentIndex,
+    required this.onTap,
+  });
 
   static const _items = [
-    (icon: Icons.home_rounded,          label: 'Home'),
-    (icon: Icons.grid_view_rounded,     label: 'Browse'),
+    (icon: Icons.home_rounded, label: 'Home'),
+    (icon: Icons.grid_view_rounded, label: 'Browse'),
     (icon: Icons.favorite_border_rounded, label: 'Wishlist'),
     (icon: Icons.person_outline_rounded, label: 'Profile'),
   ];
@@ -836,11 +1010,14 @@ class _NavItem extends StatelessWidget {
         children: [
           Icon(icon, color: color, size: 24),
           const SizedBox(height: 2),
-          Text(label,
-              style: TextStyle(
-                  fontSize: 10,
-                  color: color,
-                  fontWeight: isActive ? FontWeight.w600 : FontWeight.normal)),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 10,
+              color: color,
+              fontWeight: isActive ? FontWeight.w600 : FontWeight.normal,
+            ),
+          ),
         ],
       ),
     );

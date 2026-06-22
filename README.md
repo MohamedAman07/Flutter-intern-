@@ -1,39 +1,58 @@
-<!--
-This README describes the package. If you publish this package to pub.dev,
-this README's contents appear on the landing page for your package.
+# Custom UI Designer
 
-For information about how to write a good package README, see the guide for
-[writing package pages](https://dart.dev/tools/pub/writing-package-pages).
-
-For general information about developing packages, see the Dart guide for
-[creating packages](https://dart.dev/guides/libraries/create-packages)
-and the Flutter guide for
-[developing packages and plugins](https://flutter.dev/to/develop-packages).
--->
-
-TODO: Put a short description of the package here that helps potential users
-know whether this package might be useful for them.
+Dynamically customize your Flutter e-commerce app's entire theme with Custom UI Designer. Modify primary color, dark/light mode, font size, and card style seamlessly across all screens — in real time.
 
 ## Features
 
-TODO: List what your package can do. Maybe include images, gifs, or videos.
+The `custom_ui_designer` package allows users to dynamically change the app's UI theme from a built-in Settings panel, providing live customization options for various UI elements. Key features include:
 
-## Getting started
+* Change the primary color dynamically, using preset swatches or a full custom color picker.
+* Toggle between Light and Dark mode instantly across every screen.
+* Adjust font size (Small / Normal / Large) app-wide.
+* Switch card style between Rounded and Sharp corners.
+* Live preview card inside Settings shows changes before applying.
+* Pre-built E-Commerce Home screen (search bar, banner carousel, categories, previous orders, product grid) to demo the theming system out of the box.
 
-TODO: List prerequisites and provide or point to information on how to
-start using the package.
+## Getting Started
+
+To get started with the `custom_ui_designer` package, follow these steps:
+
+1. Add the package to your `pubspec.yaml` file:
+
+```yaml
+dependencies:
+  custom_ui_designer: ^1.0.0
+```
+
+2. Run `flutter pub get` to install the package.
+3. Import the package in your Dart code:
+
+```dart
+import 'package:custom_ui_designer/custom_ui_designer.dart';
+```
 
 ## Usage
 
-TODO: Include short and useful examples for package users. Add longer examples
-to `/example` folder.
+Wrap your app with `HyperMartHome`, or use the `ThemeProvider` and `CartProvider` directly to build your own screens with the same theming system. Open the Settings drawer from the hamburger icon (☰) in the AppBar to change the primary color, mode, font size, and card style live.
 
 ```dart
-const like = 'sample';
+void main() => runApp(const MaterialApp(home: HyperMartHome()));
 ```
 
-## Additional information
+## Examples
 
-TODO: Tell users more about the package: where to find more information, how to
-contribute to the package, how to file issues, what response they can expect
-from the package authors, and more.
+Check the `/example` directory for a comprehensive example on how to use the package.
+
+To run the example, navigate to the example directory and execute `main.dart`:
+
+```
+cd example
+flutter pub get
+flutter run
+```
+
+## Additional Information
+
+* Find more information on [GitHub](https://github.com/MohamedAman07/Flutter-intern-)
+* Contribute by filing issues or making pull requests
+* Author: Mohamed Aman
