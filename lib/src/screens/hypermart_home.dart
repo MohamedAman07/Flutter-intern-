@@ -48,7 +48,15 @@ class HyperMartHome extends StatefulWidget {
 }
 
 class _HyperMartHomeState extends State<HyperMartHome> {
-  final _theme = _AppTheme();
+  final _theme = _AppTheme(
+    primaryColor: const Color(0xFF00B4A6),
+    isDark: false,
+    fontSize: 1.0,
+    roundedCards: true,
+    backgroundColor: const Color(0xFFF5F7FA),
+    cardColor: Colors.white,
+    textColor: const Color(0xFF1A1A2E),
+  );
   int _navIndex = 0;
   final _scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -165,7 +173,7 @@ class _HyperMartHomeState extends State<HyperMartHome> {
                 width: 36,
                 height: 36,
                 decoration: BoxDecoration(
-                  color: const Color(0xFFFF5A5A).withOpacity(0.12),
+                  color: const Color(0xFFFF5A5A).withValues(alpha: 0.12),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(
@@ -342,7 +350,7 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                 children: [
                   const Icon(
                     Icons.palette_rounded,
-                    color: Colors.white,
+                    color: Colors.blueGrey,
                     size: 32,
                   ),
                   const SizedBox(height: 8),
@@ -400,7 +408,7 @@ class _SettingsDrawerState extends State<_SettingsDrawer> {
                               ),
                               boxShadow: [
                                 BoxShadow(
-                                  color: color.withOpacity(0.4),
+                                  color: color.withValues(alpha: 0.4),
                                   blurRadius: 6,
                                   offset: const Offset(0, 3),
                                 ),
@@ -629,7 +637,7 @@ class _BackgroundColorPicker extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -688,7 +696,7 @@ class _CardColorPicker extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -747,7 +755,7 @@ class _TextColorPicker extends StatelessWidget {
               ),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.1),
+                  color: Colors.black.withValues(alpha: 0.1),
                   blurRadius: 4,
                   offset: const Offset(0, 2),
                 ),
@@ -980,8 +988,8 @@ class _CardStyleChip extends StatelessWidget {
               height: 18,
               decoration: BoxDecoration(
                 color: selected
-                    ? Colors.white.withOpacity(0.3)
-                    : theme.primaryColor.withOpacity(0.15),
+                    ? Colors.white.withValues(alpha: 0.3)
+                    : theme.primaryColor.withValues(alpha: 0.12),
                 borderRadius: BorderRadius.circular(radius),
                 border: Border.all(
                   color: selected ? Colors.white : theme.primaryColor,
@@ -1031,7 +1039,7 @@ class _PreviewCard extends StatelessWidget {
             borderRadius: BorderRadius.circular(theme.cardRadius),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.07),
+                color: Colors.black.withValues(alpha: 0.07),
                 blurRadius: 10,
                 offset: const Offset(0, 3),
               ),
@@ -1043,7 +1051,7 @@ class _PreviewCard extends StatelessWidget {
                 width: 48,
                 height: 48,
                 decoration: BoxDecoration(
-                  color: theme.primaryColor.withOpacity(0.12),
+                  color: theme.primaryColor.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(theme.cardRadius * 0.6),
                 ),
                 child: Center(
@@ -1295,7 +1303,7 @@ class _SearchBarState extends State<_SearchBar> {
           borderRadius: BorderRadius.circular(12),
           boxShadow: [
             BoxShadow(
-              color: Colors.black.withOpacity(0.05),
+              color: Colors.black.withValues(alpha: 0.05),
               blurRadius: 8,
               offset: const Offset(0, 2),
             ),
@@ -1351,33 +1359,35 @@ class _BannerCarouselState extends State<_BannerCarousel> {
   int _current = 0;
   final _ctrl = PageController();
 
-  static const _banners = [
-    (
-      title: 'Happy Weekend',
-      sub: '*for All Menus',
-      discount: '25% OFF',
-      bg: 0xFFE8F8F5,
-      emoji: '🛒',
-    ),
-    (
-      title: 'Flash Sale',
-      sub: '*Selected Items',
-      discount: '40% OFF',
-      bg: 0xFFFFF3E0,
-      emoji: '⚡',
-    ),
-    (
-      title: 'New Arrivals',
-      sub: '*Premium Brands',
-      discount: '15% OFF',
-      bg: 0xFFF3E5F5,
-      emoji: '🌟',
-    ),
-  ];
-
   @override
   Widget build(BuildContext context) {
     final t = widget.theme;
+    final banners = [
+      (
+        title: 'Happy Weekend',
+        sub: '*for All Menus',
+        discount: '25% OFF',
+        bg: t.isDark ? t.cardBg.toARGB32() : t.cardBg.toARGB32(),
+        accent: t.isDark ? t.textPrimary.toARGB32() : t.textPrimary.toARGB32(),
+        emoji: '🛒',
+      ),
+      (
+        title: 'Flash Sale',
+        sub: '*Selected Items',
+        discount: '40% OFF',
+        bg: t.isDark ? t.cardBg.toARGB32() : t.cardBg.toARGB32(),
+        accent: t.isDark ? t.textPrimary.toARGB32() : t.textPrimary.toARGB32(),
+        emoji: '⚡',
+      ),
+      (
+        title: 'New Arrivals',
+        sub: '*Premium Brands',
+        discount: '15% OFF',
+        bg: t.isDark ? t.cardBg.toARGB32() : t.cardBg.toARGB32(),
+        accent: t.isDark ? t.textPrimary.toARGB32() : t.textPrimary.toARGB32(),
+        emoji: '🌟',
+      ),
+    ];
     return Column(
       children: [
         SizedBox(
@@ -1385,9 +1395,9 @@ class _BannerCarouselState extends State<_BannerCarousel> {
           child: PageView.builder(
             controller: _ctrl,
             onPageChanged: (i) => setState(() => _current = i),
-            itemCount: _banners.length,
+            itemCount: banners.length,
             itemBuilder: (_, i) {
-              final b = _banners[i];
+              final b = banners[i];
               return Container(
                 margin: const EdgeInsets.symmetric(horizontal: 16),
                 decoration: BoxDecoration(
@@ -1439,7 +1449,7 @@ class _BannerCarouselState extends State<_BannerCarousel> {
                         width: 68,
                         height: 68,
                         decoration: BoxDecoration(
-                          color: t.primaryColor.withOpacity(0.15),
+                          color: t.primaryColor.withValues(alpha: 0.15),
                           shape: BoxShape.circle,
                         ),
                         child: Center(
@@ -1459,7 +1469,7 @@ class _BannerCarouselState extends State<_BannerCarousel> {
         const SizedBox(height: 10),
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
-          children: List.generate(_banners.length, (i) {
+          children: List.generate(banners.length, (i) {
             return AnimatedContainer(
               duration: const Duration(milliseconds: 300),
               margin: const EdgeInsets.symmetric(horizontal: 3),
@@ -1547,7 +1557,7 @@ class _CategoriesRow extends StatelessWidget {
                     borderRadius: BorderRadius.circular(t.cardRadius * 0.875),
                     boxShadow: [
                       BoxShadow(
-                        color: color.withOpacity(0.35),
+                        color: color.withValues(alpha: 0.35),
                         blurRadius: 8,
                         offset: const Offset(0, 4),
                       ),
@@ -1589,7 +1599,7 @@ class _PreviousOrderCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(t.cardRadius),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -1607,7 +1617,7 @@ class _PreviousOrderCard extends StatelessWidget {
                     vertical: 3,
                   ),
                   decoration: BoxDecoration(
-                    color: t.primaryColor.withOpacity(0.1),
+                    color: t.primaryColor.withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(999),
                   ),
                   child: Text(
@@ -1769,7 +1779,7 @@ class _ProductCardState extends State<_ProductCard> {
         borderRadius: BorderRadius.circular(t.cardRadius),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(0.05),
+            color: Colors.black.withValues(alpha: 0.05),
             blurRadius: 8,
             offset: const Offset(0, 2),
           ),
@@ -1984,7 +1994,7 @@ class _BrandsRow extends StatelessWidget {
             borderRadius: BorderRadius.circular(t.cardRadius * 0.75),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.05),
+                color: Colors.black.withValues(alpha: 0.05),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
@@ -2041,7 +2051,7 @@ class _BeautyBrandsGrid extends StatelessWidget {
             borderRadius: BorderRadius.circular(t.cardRadius * 0.75),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.04),
+                color: Colors.black.withValues(alpha: 0.04),
                 blurRadius: 6,
                 offset: const Offset(0, 2),
               ),
@@ -2083,26 +2093,6 @@ class _BeautyBrandsGrid extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _FloatingCart extends StatelessWidget {
-  final _AppTheme theme;
-
-  const _FloatingCart({required this.theme});
-
-  @override
-  Widget build(BuildContext context) {
-    return FloatingActionButton(
-      onPressed: () {},
-      backgroundColor: const Color(0xFFF97316),
-      elevation: 6,
-      child: const Icon(
-        Icons.shopping_cart_rounded,
-        color: Colors.white,
-        size: 26,
-      ),
     );
   }
 }

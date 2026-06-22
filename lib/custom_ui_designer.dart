@@ -1,5 +1,3 @@
-library custom_ui_designer;
-
 export 'src/theme/app_theme.dart';
 export 'src/models/models.dart';
 export 'src/models/dummy_data.dart';
