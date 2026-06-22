@@ -69,8 +69,8 @@ This project was collaboratively developed by the students of **Ramco Institute 
 
 ### Team
 
-- Shanthosh P
 - Shriman Vettri Velavaa K
+- Shanthosh P
 - S Athi Venkatesh
 - Harish A
 - Aravindh Srinivas V
